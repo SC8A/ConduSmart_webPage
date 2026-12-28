@@ -1,0 +1,5 @@
+---
+const {name,photo,alt,priority=name==='driver'}=Astro.props
+const src=(width:number)=>photo?.url ? photo.url+'?auto=format&w='+width+'&fit=max' : '/'+name+width+'.webp'
+---
+<img class="scene" src={src(1536)} srcset={src(768)+' 768w, '+src(1536)+' 1536w'} sizes={priority?'(min-width: 761px) 56vw, 100vw':'100vw'} width="1536" height="1024" alt={photo?.alt||alt} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} />

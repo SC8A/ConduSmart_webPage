@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Photo from '../components/Photo.astro'
+import {price} from '../data/content'
+import {settings} from '../lib/sanity'
+const data=await settings()
+const {promo,courses,services,chat,contact}=data
+---
+<Layout {contact} {chat} title="Escuela de conducción en Apartadó | ConduSmart" description="Conoce los cursos de conducción A2, B1 y C1 en Apartadó. Consulta precios, horarios y trámites de licencia con ConduSmart.">
+<section class="hero" id="inicio">
+<Photo name="driver" photo={data.driver} alt="Conductora al volante con el cinturón puesto"/>
+<div class="wrap"><div class="copy">
+<div class="label"><svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true"><path fill="#d99017" fill-rule="evenodd" d="M10 23S1 13 1 9a9 9 0 1 1 18 0c0 4-9 14-9 14M10 5a4 4 0 1 0 0 8 4 4 0 1 0 0-8"/></svg>Apartadó, Antioquia</div>
+<h1>Aprende a<br/>conducir con<br/><span>confianza.<svg viewBox="0 0 350 25" aria-hidden="true"><path fill="#efa919" d="M1 21Q95 -9 343 8L349 14Q135 5 3 25Z M95 24Q140 11 245 9Z"/></svg></span></h1>
+<p>Escuela de conducción en Apartadó. Elige tu curso de moto, carro particular o servicio público.</p>
+<a class="btn" href="#cursos">Ver cursos <b>→</b></a>
+</div></div>
+</section>
+<section class="wrap block" id="cursos">
+<div class="label">Cursos de conducción</div>
+<h2>¿Qué quieres conducir?</h2>
+<div class="grid">{courses.map(c=><a class="course" href={'/cursos/'+c.slug+'/'}>
+<strong>{c.code}</strong><h3>{c.name}</h3><p>{c.description}</p>
+<span>{price(data.prices?.[c.code])||'Ver curso'} <b>↗</b></span></a>)}</div>
+<a class="combo" href={chat('el combo de moto y carro')}>¿Moto y carro? Consulta el combo A2 + B1 ↗</a>
+</section>
+<section class="ride" id="moto">
+<Photo name="moto" photo={data.moto} alt="Motociclista con casco en una vía tropical"/>
+<div class="wrap"><div class="label">Curso de moto · A2</div><h2>Tu camino<br/>en dos<br/>ruedas.</h2>
+<a class="btn" href={chat('el curso de moto A2')}>Consultar curso ↗</a></div></section>
+<section class="wrap block split" id="tramites"><h2>Trámites de<br/> licencia</h2><div>{services.map(([name,text])=><details><summary>{name}</summary><p>{text}</p><a href={chat(name)}>Consultar por WhatsApp ↗</a></details>)}</div></section>
+<section class="wrap block split" id="preguntas"><h2>Preguntas frecuentes</h2><div>
+<details><summary>¿Cuánto cuesta el curso?</summary><p>El valor depende de la categoría. Selecciona tu curso para ver el precio publicado o consultar la tarifa vigente y qué incluye.</p><a href="#cursos">Elegir curso ↑</a></details>
+<details><summary>¿Cómo consulto los horarios?</summary><p>Indícanos qué categoría te interesa y en qué días puedes asistir para revisar las opciones disponibles.</p><a href={chat('los horarios disponibles')}>Preguntar por horarios ↗</a></details>
+<details><summary>¿Dónde queda la escuela?</summary><p>{contact.address}</p><a href="#contacto">Cómo llegar ↓</a></details>
+</div></section>
+{promo?.url && <aside hidden id="promocion" data-start={promo.start} data-end={promo.end} data-key={promo.url+promo.start}>
+<button aria-label="Cerrar promoción">×</button><a href={chat(promo.message)}><img src={promo.url+'?w=600&auto=format'} alt={promo.alt}/>Consultar promoción ↗</a></aside>}
+<script is:inline>
+const ad=document.querySelector('#promocion')
+if(ad){
+ const {start,end,key}=ad.dataset
+ const active=()=>Date.parse(start)<=Date.now() && Date.now()<Date.parse(end)
+ const hide=()=>ad.hidden=true
+ ad.querySelector('button').onclick=hide
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+ setTimeout(()=>{
+   if(!active())return
+   try {
+     if(Date.now()-Number(localStorage.getItem(key))<86400000)return
+     localStorage.setItem(key,String(Date.now()))
+   }catch{}
+   ad.hidden=false
+   const timer=setInterval(()=>{if(ad.hidden||!active()){hide();clearInterval(timer)}},1000)
+ },5000)
+}
+</script>
+</Layout>
