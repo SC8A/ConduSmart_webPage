@@ -1,0 +1,9 @@
+node_modules/
+dist/
+vista-local/
+.astro/
+.sanity/
+.wrangler/
+.env*
+!.env.example
+*.b64
