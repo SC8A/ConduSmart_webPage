@@ -1,0 +1,21 @@
+{
+  "name": "condusmart",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SC8A/ConduSmart_webPage.git"
+  },
+  "packageManager": "bun@1.3.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun run --cwd apps/web dev",
+    "build": "bun run --cwd apps/web build",
+    "studio": "bun run --cwd apps/studio dev",
+    "test": "bun run --cwd apps/web test",
+    "build:studio": "bun run --cwd apps/studio build",
+    "preview:local": "bun run --cwd apps/web preview:local",
+    "sanity:check": "node --env-file-if-exists=apps/web/.env scripts/check-sanity.mjs"
+  }
+}

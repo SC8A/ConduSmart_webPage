@@ -1,0 +1,18 @@
+{
+  "name": "web",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "preview:local": "astro build && node scripts/preview.mjs",
+    "test": "node tests/run.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.0",
+    "@astrojs/cloudflare": "15.0.1",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
