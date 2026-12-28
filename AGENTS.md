@@ -1,6 +1,6 @@
 # ConduSmart
 
-Usa Bun para gestionar dependencias y ejecutar los scripts del proyecto.
+Usa Bun desde la raíz del monorepo. Consulta el [README](README.md) para comandos y estructura. Astro y Studio comparten los valores públicos de [Sanity](config/sanity.json).
 
 Cuando cambien la estructura, los comandos o las convenciones del proyecto, revisa los archivos `AGENTS.md` afectados y aplica [agent-md-refactor](skills/agent-md-refactor/SKILL.md) para mantener las instrucciones vigentes y concisas.
 
