@@ -4,6 +4,7 @@ vista-local/
 .astro/
 .sanity/
 .wrangler/
+.cloudflare/
 .env*
 !.env.example
 *.b64

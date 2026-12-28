@@ -27,7 +27,7 @@ const topics:Record<string,string[]> = {
 <h1>Curso de {course.name.toLowerCase()}</h1>
 <p>{course.description}</p>
 {amount && <p class="tarifa">{amount} COP</p>}
-<a class="btn" href={chat(topic)}>{amount?'Consultar horarios':'Consultar precio'} por WhatsApp ↗</a>
+<a class="btn" href={chat(topic)}>{amount?'Consultar horarios':'Consultar precio'} por WhatsApp</a>
 </div></div>
 </section>
 <section class="wrap block split">
@@ -37,7 +37,7 @@ const topics:Record<string,string[]> = {
 <section class="wrap block" id="matricula">
   <h2>Antes de matricularte</h2>
   <p>Cuéntanos en qué días puedes asistir. Te orientamos sobre horarios, documentos y costos incluidos en la tarifa de {course.code}.</p>
-  <a class="combo" href={chat('la matrícula para '+course.code)}>Preguntar por la matrícula ↗</a>
+  <a class="combo" href={chat('la matrícula para '+course.code)}>Preguntar por la matrícula</a>
 </section>
 </Layout>
 <style>

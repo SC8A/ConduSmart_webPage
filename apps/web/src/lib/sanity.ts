@@ -56,7 +56,8 @@ export async function settings(){
   const promo=data.campaigns ? data.campaigns.items?.find(p=>
     p.url && Date.parse(p.start)<=now && now<Date.parse(p.end)
   ) : data.promo
-  return {driver:data.driver,moto:data.moto,prices,promo,courses:catalog,
+  const hideOffers = import.meta.env.PUBLIC_PREVIEW === '1' && import.meta.env.PUBLIC_SHOW_OFFERS !== '1'
+  return {driver:data.driver,moto:data.moto,prices:hideOffers ? {} : prices,promo:hideOffers ? undefined : promo,courses:catalog,
     contact:info,chat:chatFor(info.phone),
     services:data.services?.length ? data.services.map(s=>[s.name,s.description]) : services}
 }

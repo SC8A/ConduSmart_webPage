@@ -2,12 +2,15 @@
 import '../styles/style.css'
 
 const {title,description,category,contact,chat}=Astro.props
+const preview = import.meta.env.PUBLIC_PREVIEW === '1'
+if (preview && !Astro.isPrerendered) Astro.response.headers.set('X-Robots-Tag','noindex, nofollow')
 const url=new URL(Astro.url.pathname,Astro.site)
 const business={'@context':'https://schema.org','@type':'LocalBusiness',name:'ConduSmart',url:Astro.site,telephone:'+'+contact.phone,email:contact.email,sameAs:[contact.instagram,contact.facebook],address:{'@type':'PostalAddress',streetAddress:contact.address,addressLocality:'Apartadó',addressRegion:'Antioquia',addressCountry:'CO'}}
 ---
 <!doctype html>
 <html lang="es-CO">
 <head>
+{preview && <meta name="robots" content="noindex, nofollow"/>}
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={url}/>
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content={new URL(Astro.url.pathname.includes('moto')?'/moto1536.webp':'/driver1536.webp',Astro.site)}/>
@@ -20,16 +23,18 @@ const business={'@context':'https://schema.org','@type':'LocalBusiness',name:'Co
 <body>
 <a class="skip" href="#principal">Saltar al contenido</a>
 <header id="cabecera"><div class="wrap bar">
-<a href="/" aria-label="ConduSmart, inicio"><img class="logo" src="/logo320.webp" alt="ConduSmart"/></a>
+<a class="brand" href="/" aria-label="ConduSmart, inicio" draggable="false">
+  <img class="logo" src="/logo320.webp" width="320" height="321" alt="ConduSmart" draggable="false"/>
+</a>
 <nav id="nav"><a href="/#cursos">Cursos</a><a href="/#tramites">Trámites</a><a href="/#preguntas">Preguntas frecuentes</a><a href="#contacto">Contacto</a></nav>
-<a class="btn" href={chat(category ? "el curso "+category : undefined)}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 21l1.4-5a9.5 9.5 0 1 1 3.7 4Z"/><path d="M8 7q-1 6 8 10l1-2-3-1-1 1M8 7l2 3-1 1"/></svg>WhatsApp ↗</a>
+<a class="btn" href={chat(category ? "el curso "+category : undefined)}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 21l1.4-5a9.5 9.5 0 1 1 3.7 4Z"/><path d="M8 7q-1 6 8 10l1-2-3-1-1 1M8 7l2 3-1 1"/></svg>WhatsApp</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
 </div></header>
 <main id="principal" tabindex="-1"><slot/></main>
 <footer id="contacto"><div class="wrap"><h2>Visítanos en Apartadó</h2><div class="links">
-<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ConduSmart '+contact.address)}>{contact.address} ↗</a>
+<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ConduSmart '+contact.address)}>{contact.address}</a>
 <a href={'tel:+'+contact.phone}>{contact.phone.slice(2).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3")}</a><a href={'mailto:'+contact.email}>{contact.email}</a>
-<a href={contact.instagram}>Instagram ↗</a><a href={contact.facebook}>Facebook ↗</a></div></div></footer>
+<a href={contact.instagram}>Instagram</a><a href={contact.facebook}>Facebook</a></div></div></footer>
 <script is:inline>
 const menu=document.getElementById('menu'), nav=document.getElementById('nav')
 function toggle(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');menu.textContent=open?'×':'☰'}

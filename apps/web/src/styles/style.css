@@ -7,7 +7,8 @@ a:hover,summary:hover{color:#975e00}
 header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #101c2b0e}
 .bar,nav,.btn,.label,.links{display:flex;align-items:center}
 .bar{justify-content:space-between;height:92px}
-.logo{width:100px;display:block;clip-path:inset(2% 0 4%);margin-top:5px}
+.brand{height:calc(100% - 8px);flex:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.logo{display:block;height:100%;width:auto;clip-path:inset(2% 0);pointer-events:none;-webkit-user-drag:none}
 nav,.links{gap:clamp(18px,3vw,54px);font-size:15px}
 .btn{display:inline-flex;gap:13px;background:var(--gold);padding:0 26px;min-height:56px;border-radius:12px;font-size:17px;font-weight:700;transition:transform .2s,background .2s;color:var(--ink)}
 .bar .btn{min-height:46px;padding:0 19px;font-size:15px;gap:8px}
@@ -59,7 +60,7 @@ nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;right:0
 #menu{display:block;margin-left:12px}.bar .btn{margin-left:auto}.course{padding:20px}
 }
 @media(max-width:760px){
-.bar{height:74px}.logo{width:76px}.bar .btn{font-size:14px;padding:0 13px;min-height:42px}
+.bar{height:74px}.bar .btn{font-size:14px;padding:0 13px;min-height:42px}
 .hero{display:flex;flex-direction:column-reverse}.hero .scene{position:static;width:100%;height:68vw;clip-path:ellipse(90% 99% at 50% 100%)}
 .copy{padding:38px 0 26px;width:auto}.label{font-size:11px}
 h1,.ride h2{font-size:clamp(38px,11.6vw,66px);margin:16px 0 28px}
