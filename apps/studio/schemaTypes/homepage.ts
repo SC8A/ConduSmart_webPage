@@ -15,9 +15,10 @@ export const homepage=defineType({
 export const promotions = defineType({
   name:'promotions',title:'Promociones',type:'document',
   preview:{select:{id:'_id'},prepare:({id})=>({title:'Promociones' + (id?.includes('course-') ? ' '+id.split('-').pop() : '')})},fields:[
-    defineField({name:'promo',title:'Aviso promocional',description:'Se muestra el primer aviso activo y vigente de la lista, una vez al día. Publicar este módulo sustituye el aviso anterior.',type:'array',validation:r=>r.max(20),of:[{
+    defineField({name:'promo',title:'Aviso promocional',description:'Se muestra el primer aviso activo y vigente de la lista, junto a los cursos y como aviso flotante una vez al día. Publicar este módulo sustituye el aviso anterior.',type:'array',validation:r=>r.max(20),of:[{
       type:'object',name:'campaign',title:'Campaña',fields:[
         defineField({name:'enabled',title:'Activa',type:'boolean',initialValue:false}),
+        defineField({name:'title',title:'Título junto a los cursos',type:'string',validation:r=>r.max(80)}),
         defineField({name:'image',title:'Imagen',type:'image',validation:r=>r.required().assetRequired()}),
         alt,
         defineField({name:'message',title:'Tema de consulta por WhatsApp',description:'Por ejemplo, la promoción de enero',type:'string',validation:r=>r.required()}),

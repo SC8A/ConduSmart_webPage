@@ -107,3 +107,11 @@ p{font-size:16px;margin:18px 0 22px}
   .course:nth-child(3).entered{animation-delay:160ms}
   @keyframes arrive{from{opacity:.25;translate:0 24px}}
 }
+
+.offer:not([hidden]){display:flex;align-items:center;gap:24px;background:var(--paper);color:var(--ink);border-radius:18px;padding:20px;margin-bottom:24px;overflow-wrap:anywhere}
+.offer img{width:32%;max-height:220px;object-fit:contain}
+.offer .label{color:#895500}
+.offer h3{margin:12px 0 20px}
+.offer span{border-bottom:2px solid var(--gold)}
+.offer:hover span{color:#895500}
+@media(max-width:600px){.offer:not([hidden]){flex-direction:column;align-items:start}.offer img{width:100%}}

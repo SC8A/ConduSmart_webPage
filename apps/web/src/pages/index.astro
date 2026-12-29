@@ -26,6 +26,13 @@ const {promo,courses,services,chat,contact}=data
 </svg>
 <div class="label">Cursos de conducción</div>
 <h2>¿Qué quieres conducir?</h2>
+{promo?.url && <a class="offer" id="oferta" href={chat(promo.message)}>
+  <img loading="lazy" src={promo.url+'?w=600&auto=format'} alt={promo.alt}/>
+  <div><div class="label">Promoción vigente</div>
+    <h3>{promo.title || promo.alt}</h3>
+    <span>Consultar por WhatsApp →</span>
+  </div>
+</a>}
 <div class="grid">{courses.map(c=><a class="course" href={'/cursos/'+c.slug+'/'}>
 <strong>{c.code}</strong><h3>{c.name}</h3><p>{c.description}</p>
 <span>{price(data.prices?.[c.code])||'Ver curso'} <b>↗</b></span></a>)}</div>
@@ -49,7 +56,17 @@ const ad=document.querySelector('#promocion')
 if(ad){
  const {start,end,key}=ad.dataset
  const active=()=>Date.parse(start)<=Date.now() && Date.now()<Date.parse(end)
+ const offer=document.querySelector('#oferta')
  const hide=()=>ad.hidden=true
+ function refresh(){
+   if(offer) offer.hidden=!active()
+   if(!active()) hide()
+ }
+ refresh()
+ const timer=setInterval(()=>{
+   refresh()
+   if(Date.now()>=Date.parse(end)) clearInterval(timer)
+ },1000)
  ad.querySelector('button').onclick=hide
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
  setTimeout(()=>{
@@ -59,7 +76,6 @@ if(ad){
      localStorage.setItem(key,String(Date.now()))
    }catch{}
    ad.hidden=false
-   const timer=setInterval(()=>{if(ad.hidden||!active()){hide();clearInterval(timer)}},1000)
  },5000)
 }
 </script>

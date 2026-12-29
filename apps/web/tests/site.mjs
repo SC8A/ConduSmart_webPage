@@ -37,6 +37,7 @@ for (const [,route] of routes) {
     assert.equal(html.includes('123.456'),mock && category==='A2')
   }
 }
+assert.equal(home.includes('id="oferta"'),mock)
 assert.equal(home.includes('id="promocion"'),mock)
 if(mock){
   assert.ok(home.includes('Imagen de prueba') && home.includes('123.456'))
@@ -49,7 +50,7 @@ if(mock){
   function visit(){
     const ad={hidden:true,dataset:{start:'2025-01-01',end:'2025-02-01',key:'test'},querySelector:()=>({})}
     runInNewContext(script,{
-      document:{querySelector:()=>ad,addEventListener(){}},
+      document:{querySelector:selector=>selector==='#promocion'?ad:null,addEventListener(){}},
       Date:{parse:Date.parse,now:()=>now},
       localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
       setTimeout:fn=>fn(),setInterval:()=>0
