@@ -3,6 +3,10 @@ import {fileURLToPath} from 'node:url'
 
 function run(args, mode='local') {
   const env = {...process.env, CLOUDFLARE_BUILD:'0', ASTRO_TELEMETRY_DISABLED:'1'}
+  env.PUBLIC_PREVIEW=mode==='local'?'1':'0'
+  env.PUBLIC_GA4_ID='G-TEST123'
+  env.PUBLIC_ADS_WHATSAPP='AW-123/test'
+  env.PUBLIC_GOOGLE_SITE_VERIFICATION='verify-test'
   if(mode==='local') env.PUBLIC_SANITY_PROJECT_ID=''
   else {
     delete env.PUBLIC_SANITY_PROJECT_ID

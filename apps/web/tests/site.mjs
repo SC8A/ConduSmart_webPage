@@ -74,3 +74,37 @@ if(mock){
   assert.equal(visit(),false)
 }
 console.log('OK',dir, mock?'Sanity simulado y vigencia del aviso':'contenido local',routes.length,'rutas')
+
+assert.equal(home.includes('id="cookies"'),mock)
+assert.equal(home.includes('content="verify-test"'),mock)
+if(mock){
+  const scripts=[...home.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1])
+  const panel={dataset:{ga:'G-TEST123',ads:'AW-123/test'}}
+  const listeners={}, loaded=[], window={}
+  const document={
+    body:{dataset:{course:'B1'}},
+    querySelector:s=>s==='#cookies'?panel:{},getElementById:()=>({}),
+    createElement:()=>({}),head:{append:el=>loaded.push(el.src)},
+    addEventListener:(type,fn)=>listeners[type]=fn,
+    dispatchEvent:e=>listeners[e.type](e)
+  }
+  const context={document,window,location:{pathname:'/cursos/licencia-carro-b1/'},
+    CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail}}}
+  for(const marker of ['const panel=', 'const menu=']){
+    runInNewContext(scripts.find(code=>code.includes(marker)),context)
+  }
+  const click=()=>listeners.click({target:{closest:()=>({hostname:'wa.me',closest:()=>({id:'matricula'})})}})
+  const choose=value=>panel.onclick({target:{closest:()=>({value})}})
+  choose('no')
+  click()
+  assert.equal(loaded.length,0)
+  choose('yes')
+  choose('yes')
+  click()
+  assert.equal(loaded.length,1)
+  const events=window.dataLayer.filter(args=>args[0]==='event')
+  assert.deepEqual(events.map(args=>args[1]).join(','),'click_whatsapp,conversion')
+  assert.equal(events[0][2].course,'B1')
+  assert.equal(events[0][2].section,'matricula')
+  assert.equal(events[1][2].send_to,'AW-123/test')
+}

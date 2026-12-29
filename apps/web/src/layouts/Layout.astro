@@ -5,6 +5,11 @@ const {title,description,category,image,contact,chat}=Astro.props
 const preview = import.meta.env.PUBLIC_PREVIEW === '1'
 if (preview && !Astro.isPrerendered) Astro.response.headers.set('X-Robots-Tag','noindex, nofollow')
 const url=new URL(Astro.url.pathname,Astro.site)
+const ga=import.meta.env.PUBLIC_GA4_ID || ''
+const ads=import.meta.env.PUBLIC_ADS_WHATSAPP || ''
+const analytics=/^G-[A-Z0-9]+$/.test(ga) ? ga : ''
+const conversion=/^AW-\d+\/[A-Za-z0-9_-]+$/.test(ads) ? ads : ''
+const measure=!preview && (analytics || conversion)
 const verification=!preview && import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
 const cover=image || new URL(category==='A2'?'/moto1536.webp':'/driver1536.webp',Astro.site)
 const school=new URL('/#escuela',Astro.site)
@@ -35,7 +40,7 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
 <script type="application/ld+json" set:html={schema}></script>
 </head>
-<body>
+<body data-course={category}>
 <a class="skip" href="#principal">Saltar al contenido</a>
 <header id="cabecera"><div class="wrap bar">
 <a class="brand" href="/" aria-label="ConduSmart, inicio" draggable="false">
@@ -49,7 +54,56 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
 <footer id="contacto"><div class="wrap"><h2>Visítanos en Apartadó</h2><div class="links">
 <a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ConduSmart '+contact.address)}>{contact.address}</a>
 <a href={'tel:+'+contact.phone}>{contact.phone.slice(2).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3")}</a><a href={'mailto:'+contact.email}>{contact.email}</a>
-<a href={contact.instagram}>Instagram</a><a href={contact.facebook}>Facebook</a></div></div></footer>
+<a href={contact.instagram}>Instagram</a><a href={contact.facebook}>Facebook</a></div>
+{measure && <button id="privacy">Preferencias de cookies</button>}
+</div></footer>
+{measure && <aside id="cookies" hidden data-ga={analytics} data-ads={conversion} aria-label="Preferencias de cookies">
+  <p>¿Nos permites usar cookies de Google para medir visitas, campañas y clics en WhatsApp? Puedes cambiar tu decisión al pie de la página.</p>
+  <button class="btn" value="yes">Aceptar</button>
+  <button class="btn" value="no">Rechazar</button>
+</aside>}
+<script is:inline>
+{
+ const panel=document.querySelector('#cookies')
+ if(panel){
+   const {ga,ads}=panel.dataset
+   const key='condusmart:measurement:v1'
+   const tag=function(){window.dataLayer.push(arguments)}
+   let enabled=false
+   function enable(){
+     if(enabled) return
+     enabled=true
+     window.dataLayer ||= []
+     window.gtag=tag
+     tag('js',new Date())
+     if(ga) tag('config',ga)
+     if(ads) tag('config',ads.split('/')[0],{allow_ad_personalization_signals:false})
+     const script=document.createElement('script')
+     script.async=true
+     script.src='https://www.googletagmanager.com/gtag/js?id='+(ga||ads.split('/')[0])
+     document.head.append(script)
+   }
+   let choice
+   try{choice=localStorage.getItem(key)}catch{}
+   if(choice==='yes') enable()
+   panel.hidden=!!choice
+   document.querySelector('#privacy').onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()}
+   panel.onclick=e=>{
+     const value=e.target.closest('button')?.value
+     if(!value) return
+     try{localStorage.setItem(key,value)}catch{}
+     panel.hidden=true
+     if(value==='yes') enable()
+     else if(enabled) location.reload()
+   }
+   document.addEventListener('whatsapp',e=>{
+     if(!enabled) return
+     if(ga) tag('event','click_whatsapp',{...e.detail,send_to:ga})
+     if(ads) tag('event','conversion',{send_to:ads})
+   })
+ }
+}
+</script>
 <script is:inline>
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
  const observer=new IntersectionObserver(entries=>{
@@ -68,7 +122,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.con
 document.addEventListener('click',e=>{
  if(!e.target.closest('#menu, #nav')) toggle(false)
  const a=e.target.closest('a')
- if(a?.hostname==='wa.me') (window.dataLayer ||= []).push({event:'click_whatsapp',section:a.closest('[id]')?.id||'contenido',page:location.pathname})
+ if(a?.hostname!=='wa.me') return
+ const section=a.closest('[id]')?.id||'contenido'
+ const course=document.body.dataset.course || ({moto:'A2',cursos:'A2+B1'})[section] || 'general'
+ const detail={section,course,page:location.pathname}
+ if(!window.gtag) (window.dataLayer ||= []).push({event:'click_whatsapp',...detail})
+ document.dispatchEvent(new CustomEvent('whatsapp',{detail}))
 })
 </script>
 </body></html>

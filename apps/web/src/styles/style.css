@@ -115,3 +115,8 @@ p{font-size:16px;margin:18px 0 22px}
 .offer span{border-bottom:2px solid var(--gold)}
 .offer:hover span{color:#895500}
 @media(max-width:600px){.offer:not([hidden]){flex-direction:column;align-items:start}.offer img{width:100%}}
+
+#privacy{color:white;text-decoration:underline;font:inherit;margin-top:24px;padding:8px 0}
+#cookies{position:fixed;inset:auto 4% 18px;z-index:8;background:white;box-shadow:0 8px 40px #101c2b33;border-radius:16px;padding:20px;max-width:440px;margin:auto}
+#cookies p{font-size:15px;margin:0 0 16px}
+#cookies button{font-size:15px;min-height:44px;padding:0 14px}
