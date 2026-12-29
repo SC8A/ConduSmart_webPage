@@ -11,14 +11,14 @@ En cuanto una unidad de trabajo esté lista, comprueba su comportamiento con las
 
 Usa un asunto breve en español con el formato `tipo: verbo en infinitivo y cambio concreto`. Elige el prefijo según el propósito principal.
 
-| Tipo | Ejemplo |
-| --- | --- |
-| Funcionalidad nueva | `feature: agregar validación de correo en el formulario` |
-| Corrección de error | `fix: ocultar promociones vencidas` |
-| Documentación | `docs: explicar cómo configurar Sanity` |
-| Refactorización sin cambios de comportamiento | `refactor: extraer el formato de precios` |
-| Pruebas independientes | `test: cubrir el vencimiento de promociones` |
-| Mantenimiento | `chore: actualizar las dependencias de Astro` |
+| Tipo                                          | Ejemplo                                                  |
+| --------------------------------------------- | -------------------------------------------------------- |
+| Funcionalidad nueva                           | `feature: agregar validación de correo en el formulario` |
+| Corrección de error                           | `fix: ocultar promociones vencidas`                      |
+| Documentación                                 | `docs: explicar cómo configurar Sanity`                  |
+| Refactorización sin cambios de comportamiento | `refactor: extraer el formato de precios`                |
+| Pruebas independientes                        | `test: cubrir el vencimiento de promociones`             |
+| Mantenimiento                                 | `chore: actualizar las dependencias de Astro`            |
 
 Selecciona archivos o fragmentos específicos. Revisa el diff exacto que se confirmará y excluye credenciales, artefactos generados y cambios ajenos. Si hay trabajo previamente preparado, conserva el índice del usuario y limita el commit a los cambios propios.
 

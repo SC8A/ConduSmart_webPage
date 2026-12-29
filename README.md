@@ -6,17 +6,17 @@ Sitio comercial de la escuela de conducción en Apartadó. El monorepo usa Bun 1
 
 Ejecuta los comandos desde la raíz. Usa dos terminales para mantener la web y el panel abiertos al mismo tiempo.
 
-| Comando | Función |
-| --- | --- |
-| `bun install` | Instalar las dependencias de las dos aplicaciones |
-| `bun run dev` | Iniciar Astro en http://localhost:4321 |
-| `bun run studio` | Iniciar Sanity Studio en http://localhost:3333 |
-| `bun run sanity:check` | Verificar lectura pública y detectar si la portada está publicada |
-| `bun run test` | Probar las ocho páginas con contenido local y simulado |
-| `bun run indexnow` | Simular el aviso de páginas a Bing y otros participantes de IndexNow |
-| `bun run build` | Compilar la web |
-| `bun run build:studio` | Compilar el panel |
-| `bun run preview:local` | Crear apps/web/vista-local/index.html para abrir directamente |
+| Comando                 | Función                                                              |
+| ----------------------- | -------------------------------------------------------------------- |
+| `bun install`           | Instalar las dependencias de las dos aplicaciones                    |
+| `bun run dev`           | Iniciar Astro en http://localhost:4321                               |
+| `bun run studio`        | Iniciar Sanity Studio en http://localhost:3333                       |
+| `bun run sanity:check`  | Verificar lectura pública y detectar si la portada está publicada    |
+| `bun run test`          | Probar las ocho páginas con contenido local y simulado               |
+| `bun run indexnow`      | Simular el aviso de páginas a Bing y otros participantes de IndexNow |
+| `bun run build`         | Compilar la web                                                      |
+| `bun run build:studio`  | Compilar el panel                                                    |
+| `bun run preview:local` | Crear apps/web/vista-local/index.html para abrir directamente        |
 
 ## Estructura
 
@@ -69,8 +69,8 @@ Antes de invertir, verifica teléfono, dirección, política de privacidad y rec
 
 Un grupo por curso. Usa el texto de cada anuncio con la página de su categoría y confirma presupuesto y fechas antes de activar.
 
-| Grupo | Título | Descripción | Destino |
-| --- | --- | --- | --- |
-| A2 | Curso de moto en Apartadó | Practica curvas y frenado. Pregunta por horarios y precios por WhatsApp. | https://condusmart.com/cursos/licencia-moto-a2/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=a2 |
-| B1 | Curso de carro en Apartadó | Aprende a parquear y a conducir en ciudad. Consulta la tarifa B1 por WhatsApp. | https://condusmart.com/cursos/licencia-carro-b1/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=b1 |
-| C1 | Curso C1 en Apartadó | Prepárate para conducir vehículos de servicio público. Consulta los requisitos. | https://condusmart.com/cursos/licencia-c1/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=c1 |
+| Grupo | Título                     | Descripción                                                                     | Destino                                                                                                                          |
+| ----- | -------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| A2    | Curso de moto en Apartadó  | Practica curvas y frenado. Pregunta por horarios y precios por WhatsApp.        | https://condusmart.com/cursos/licencia-moto-a2/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=a2  |
+| B1    | Curso de carro en Apartadó | Aprende a parquear y a conducir en ciudad. Consulta la tarifa B1 por WhatsApp.  | https://condusmart.com/cursos/licencia-carro-b1/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=b1 |
+| C1    | Curso C1 en Apartadó       | Prepárate para conducir vehículos de servicio público. Consulta los requisitos. | https://condusmart.com/cursos/licencia-c1/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=c1       |
