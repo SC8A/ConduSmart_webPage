@@ -35,7 +35,7 @@ Abre Studio y publica únicamente el módulo que quieras actualizar.
 
 - **Cursos y tarifas** permite editar A2, B1 y C1 por separado. Antes de publicar cada curso se usa su tarifa anterior de la portada. Al publicarlo sin precio se oculta el importe. Los enlaces de cada categoría se conservan.
 - **Imágenes de inicio** mantiene el documento homepage. Las fotos vacías usan los archivos locales.
-- **Promociones** sustituye el aviso anterior al publicar. Se elige el primer aviso activo y vigente al solicitar la página. Cada aviso se muestra una vez cada 24 horas por navegador con almacenamiento disponible. En compilaciones estáticas hay que regenerar la web al iniciar la campaña.
+- **Promociones** sustituye el aviso anterior al publicar. Se elige el primer aviso activo y vigente al solicitar la página. La campaña aparece junto a los cursos durante su vigencia. Sin título se usa la descripción de la imagen. El aviso flotante adicional aparece una vez cada 24 horas por navegador con almacenamiento disponible. En compilaciones estáticas hay que regenerar la web al iniciar la campaña.
 - **Contacto y redes** permite modificar el celular con prefijo 57, el correo, la ubicación y las redes. Los campos vacíos mantienen los datos locales.
 - **Trámites** sustituye la lista local por la lista publicada, en el orden del panel.
 
@@ -45,4 +45,23 @@ Ejecuta `bun run sanity:check` y recarga la web. Si la consulta falla, la págin
 
 La compilación estática requiere reconstruir después de publicar contenido. Para Cloudflare Workers define CLOUDFLARE_BUILD=1 durante la compilación y verifica el renderizado por solicitud antes de migrar el dominio. Evita cachear el HTML indefinidamente. OFFLINE_PREVIEW=1 permite probar Astro sin el plugin de Tailwind.
 
-El evento click_whatsapp se envía al dataLayer local. Queda configurar la medición y verificar la dirección y el número antes de publicar.
+## Medición y campañas
+
+Configura las variables públicas en apps/web/.env o en el entorno de compilación de Cloudflare. Vuelve a compilar después de cambiarlas.
+
+- PUBLIC_PREVIEW=1 excluye la web de la indexación y desactiva las etiquetas de Google. Añade PUBLIC_SHOW_OFFERS=1 para revisar promociones y precios publicados en esa vista.
+- PUBLIC_GOOGLE_SITE_VERIFICATION recibe solo el valor content de la etiqueta de verificación de Search Console para el prefijo https://condusmart.com/. Si ya verificaste por DNS, omítela. Comprueba el dominio definitivo y envía https://condusmart.com/sitemap.xml al publicar.
+- PUBLIC_GA4_ID recibe el identificador G-… del flujo web de ConduSmart. Tras aceptar cookies, comprueba click_whatsapp en Tiempo real. Registra course y section como dimensiones de evento y marca click_whatsapp como evento clave.
+- PUBLIC_ADS_WHATSAPP recibe el destino completo AW-…/etiqueta de la conversión de Google Ads. Si importas el mismo evento de GA4 como conversión principal, deja este campo vacío para evitar duplicados.
+
+Antes de invertir, verifica teléfono, dirección, política de privacidad y recepción de eventos en el dominio final. Mide el costo por clic de contacto y contrástalo con conversaciones y matrículas confirmadas por la escuela.
+
+### Borrador de búsqueda local en Apartadó
+
+Un grupo por curso. Usa el texto de cada anuncio con la página de su categoría y confirma presupuesto y fechas antes de activar.
+
+| Grupo | Título | Descripción | Destino |
+| --- | --- | --- | --- |
+| A2 | Curso de moto en Apartadó | Practica curvas y frenado. Pregunta por horarios y precios por WhatsApp. | https://condusmart.com/cursos/licencia-moto-a2/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=a2 |
+| B1 | Curso de carro en Apartadó | Aprende a parquear y a conducir en ciudad. Consulta la tarifa B1 por WhatsApp. | https://condusmart.com/cursos/licencia-carro-b1/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=b1 |
+| C1 | Curso C1 en Apartadó | Prepárate para conducir vehículos de servicio público. Consulta los requisitos. | https://condusmart.com/cursos/licencia-c1/?utm_source=google&utm_medium=cpc&utm_campaign=apartado_licencias&utm_content=c1 |
