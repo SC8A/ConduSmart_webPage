@@ -18,13 +18,13 @@ const topics:Record<string,string[]> = {
   C1:['Conducción con pasajeros','Paradas y maniobras en la ciudad','Anticipación de riesgos en la vía']
 }
 ---
-<Layout image={data[picture]?.url} {contact} {chat} category={course.code} title={'Curso de conducción '+course.code+' en Apartadó | ConduSmart'} description={course.description}>
+<Layout image={data[picture]?.url} {contact} {chat} category={course.code} fee={data.prices?.[course.code]} title={'Curso de '+course.name.toLowerCase()+' '+course.code+' en Apartadó | ConduSmart'} description={course.description}>
 <section class:list={['hero','landing',{motor:moto}]} id={course.code}>
 <Photo name={picture} photo={data[picture]} priority alt={moto?'Motociclista con casco en carretera':'Conductora al volante'}/>
 <div class="wrap"><div class="copy">
 <a class="back" href="/#cursos">← Todos los cursos</a>
 <div class="label">Apartadó · Categoría {course.code}</div>
-<h1>Curso de {course.name.toLowerCase()}</h1>
+<h1>Curso de {course.name.toLowerCase()} {course.code}</h1>
 <p>{course.description}</p>
 {amount && <p class="tarifa">{amount} COP</p>}
 <a class="btn" href={chat(topic)}>{amount?'Consultar horarios':'Consultar precio'} por WhatsApp</a>
@@ -35,7 +35,11 @@ const topics:Record<string,string[]> = {
   <ol>{(course.topics ?? topics[course.code]).map(item=><li>{item}</li>)}</ol>
 </section>
 <section class="wrap block" id="matricula">
-  <h2>Antes de matricularte</h2>
+  <h2>¿Cuánto cuesta el curso {course.code} en Apartadó?</h2>
+  <p>{amount ? 'La tarifa publicada por ConduSmart es de '+amount+' COP.' : 'Consulta la tarifa vigente del curso '+course.code+' con ConduSmart por WhatsApp.'} Antes de pagar, pregunta qué incluye el curso y qué gastos se pagan por separado.</p>
+  <details><summary>¿Cuánto dura y qué necesito para empezar?</summary>
+    <p>Solicita el número de horas de teoría, taller y práctica para {course.code}. Para calcular la fecha de finalización, confirma cuántas clases puedes programar por semana y qué documentos debes llevar según tu tipo de matrícula.</p>
+  </details>
   <p>Cuéntanos en qué días puedes asistir. Te orientamos sobre horarios, documentos y costos incluidos en la tarifa de {course.code}.</p>
   <a class="combo" href={chat('la matrícula para '+course.code)}>Preguntar por la matrícula</a>
 </section>

@@ -8,8 +8,13 @@ const mock = process.argv.includes('--mock')
 const read = path => readFileSync(path,'utf8')
 const home = read(join(dir,'index.html'))
 const routes = [...read(join(dir==='vista-local'?'dist':dir,'sitemap.xml')).matchAll(/<loc>https:\/\/condusmart.com\/(.*?)<\/loc>/g)]
-assert.equal(routes.length,4)
+assert.equal(routes.length,8)
+assert.equal(new Set(routes.map(r=>r[1])).size,8)
+const directory=read(join(dir==='vista-local'?'dist':dir,'llms.txt'))
 for (const [,route] of routes) {
+  const guide=route.startsWith('tramites/')
+  assert.ok(directory.includes('https://condusmart.com/'+route))
+  if(route && dir!=='vista-local') assert.ok(home.includes('href="/'+route+'"'))
   const path = join(dir,route,'index.html')
   const html = read(path)
   assert.equal(html.match(/<h1\b/g)?.length,1)
@@ -25,6 +30,35 @@ for (const [,route] of routes) {
   assert.ok(html.includes('wa.me/'+(mock?'573001234567':'573160252140')+'?'))
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
   assert.ok(graph[0]['@type'].includes('LocalBusiness'))
+  assert.equal(graph[0].hasMap,mock
+    ? 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ConduSmart Dirección de prueba')
+    : 'https://maps.app.goo.gl/MaSJodmpSMGNQcq57')
+  assert.ok(html.replaceAll('&amp;','&').includes('href="'+graph[0].hasMap+'"'))
+  if(!mock) assert.equal(graph[0].address.streetAddress,'Carrera 103 #98-09, barrio Ortiz')
+  assert.equal(html.includes('Horario de atención'),!mock)
+  if(mock){
+    assert.equal(graph[0].geo,undefined)
+    assert.equal(graph[0].openingHoursSpecification,undefined)
+  }else{
+    assert.equal(graph[0].geo.latitude,7.8833449)
+    assert.equal(graph[0].geo.longitude,-76.6342158)
+    for(const period of graph[0].openingHoursSpecification){
+      assert.ok(html.includes(period.opens+' a '+period.closes))
+    }
+  }
+  assert.ok(html.includes(mock?'index, follow, max-image-preview:large':'noindex, nofollow'))
+  if(guide){
+    assert.equal(graph[1]['@type'],'Article')
+    assert.equal(graph[1].publisher['@id'],graph[0]['@id'])
+    assert.equal(graph[2].itemListElement[1].item,graph[1].url)
+    assert.ok(html.includes('https://www.runt.gov.co/'))
+    continue
+  }
+  if(route){
+    const expected=mock && ({A2:123456,B1:333333})[graph[1].courseCode]
+    if(expected) assert.deepEqual(graph[1].offers,{'@type':'Offer',price:expected,priceCurrency:'COP',url:graph[1].url})
+    else assert.equal(graph[1].offers,undefined)
+  }
   assert.equal(graph.length,route?3:1)
   if(route){
     assert.equal(graph[1].provider['@id'],graph[0]['@id'])
@@ -82,13 +116,14 @@ if(mock){
   const panel={dataset:{ga:'G-TEST123',ads:'AW-123/test'}}
   const listeners={}, loaded=[], window={}
   const document={
+    referrer:'https://chatgpt.com/example?private=test',
     body:{dataset:{course:'B1'}},
     querySelector:s=>s==='#cookies'?panel:{},getElementById:()=>({}),
     createElement:()=>({}),head:{append:el=>loaded.push(el.src)},
     addEventListener:(type,fn)=>listeners[type]=fn,
     dispatchEvent:e=>listeners[e.type](e)
   }
-  const context={document,window,location:{pathname:'/cursos/licencia-carro-b1/'},
+  const context={document,window,URL,location:{pathname:'/cursos/licencia-carro-b1/'},
     CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail}}}
   for(const marker of ['const panel=', 'const menu=']){
     runInNewContext(scripts.find(code=>code.includes(marker)),context)
@@ -103,6 +138,10 @@ if(mock){
   click()
   assert.equal(loaded.length,1)
   const events=window.dataLayer.filter(args=>args[0]==='event')
+  const referral=events.shift()
+  assert.equal(referral[1],'ai_referral')
+  assert.equal(referral[2].assistant_name,'ChatGPT')
+  assert.ok(!JSON.stringify(referral).includes('private'))
   assert.deepEqual(events.map(args=>args[1]).join(','),'click_whatsapp,conversion')
   assert.equal(events[0][2].course,'B1')
   assert.equal(events[0][2].section,'matricula')

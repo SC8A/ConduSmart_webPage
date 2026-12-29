@@ -1,10 +1,12 @@
 ---
 import '../styles/style.css'
+import {contact as schoolContact,office} from '../data/content'
 
-const {title,description,category,image,contact,chat}=Astro.props
+const {title,description,category,image,contact,chat,fee,guide}=Astro.props
 const preview = import.meta.env.PUBLIC_PREVIEW === '1'
 if (preview && !Astro.isPrerendered) Astro.response.headers.set('X-Robots-Tag','noindex, nofollow')
-const url=new URL(Astro.url.pathname,Astro.site)
+const path=Astro.url.pathname.replace(/\/*$/, '/')
+const url=new URL(path,Astro.site)
 const ga=import.meta.env.PUBLIC_GA4_ID || ''
 const ads=import.meta.env.PUBLIC_ADS_WHATSAPP || ''
 const analytics=/^G-[A-Z0-9]+$/.test(ga) ? ga : ''
@@ -13,13 +15,25 @@ const measure=!preview && (analytics || conversion)
 const verification=!preview && import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
 const cover=image || new URL(category==='A2'?'/moto1536.webp':'/driver1536.webp',Astro.site)
 const school=new URL('/#escuela',Astro.site)
-const business={'@id':school,'@type':['LocalBusiness','EducationalOrganization'],image:cover,logo:new URL('/logo320.webp',Astro.site),name:'ConduSmart',url:Astro.site,telephone:'+'+contact.phone,email:contact.email,sameAs:[contact.instagram,contact.facebook],address:{'@type':'PostalAddress',streetAddress:contact.address,addressLocality:'Apartadó',addressRegion:'Antioquia',addressCountry:'CO'}}
+const currentOffice=contact.address===schoolContact.address
+const locationInfo=currentOffice ? {
+  geo:{'@type':'GeoCoordinates',latitude:office.latitude,longitude:office.longitude},
+  openingHoursSpecification:office.hours.map(({days,opens,closes})=>({
+    '@type':'OpeningHoursSpecification',dayOfWeek:days,opens,closes
+  }))
+} : {}
+const map=currentOffice
+  ? office.map
+  : 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ConduSmart '+contact.address)
+const business={'@id':school,'@type':['LocalBusiness','EducationalOrganization'],image:cover,logo:new URL('/logo320.webp',Astro.site),name:'ConduSmart',hasMap:map,...locationInfo,areaServed:'Apartadó, Antioquia',url:Astro.site,telephone:'+'+contact.phone,email:contact.email,sameAs:[contact.instagram,contact.facebook],address:{'@type':'PostalAddress',streetAddress:contact.address.replace(/, Apartadó, Antioquia$/i,''),addressLocality:'Apartadó',addressRegion:'Antioquia',addressCountry:'CO'}}
 const graph:object[]=[business]
-if(category){
-  graph.push({'@type':'Course',name:title.split(' | ')[0],courseCode:category,description,url,image:cover,provider:{'@id':school}})
+if(category || guide){
+  const offer=Number.isFinite(fee) && fee>0 ? {'@type':'Offer',price:fee,priceCurrency:'COP',url} : undefined
+  if(guide) graph.push({'@type':'Article',headline:title.split(' | ')[0],description,url,inLanguage:'es-CO',publisher:{'@id':school}})
+  else graph.push({'@type':'Course',name:title.split(' | ')[0],courseCode:category,offers:offer,inLanguage:'es-CO',description,url,image:cover,provider:{'@id':school}})
   graph.push({'@type':'BreadcrumbList',itemListElement:[
     {'@type':'ListItem',position:1,name:'Inicio',item:Astro.site},
-    {'@type':'ListItem',position:2,name:'Curso '+category,item:url}
+    {'@type':'ListItem',position:2,name:guide || 'Curso '+category,item:url}
   ]})
 }
 const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')
@@ -27,7 +41,7 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
 <!doctype html>
 <html lang="es-CO">
 <head>
-{preview && <meta name="robots" content="noindex, nofollow"/>}
+<meta name="robots" content={preview ? "noindex, nofollow" : "index, follow, max-image-preview:large"}/>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={url}/>
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content={cover}/>
@@ -52,9 +66,14 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
 </div></header>
 <main id="principal" tabindex="-1"><slot/></main>
 <footer id="contacto"><div class="wrap"><h2>Visítanos en Apartadó</h2><div class="links">
-<a href={'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ConduSmart '+contact.address)}>{contact.address}</a>
+<a href={map}>{contact.address}</a>
 <a href={'tel:+'+contact.phone}>{contact.phone.slice(2).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3")}</a><a href={'mailto:'+contact.email}>{contact.email}</a>
 <a href={contact.instagram}>Instagram</a><a href={contact.facebook}>Facebook</a></div>
+{currentOffice && <section class="hours">
+  <h3>Horario de atención</h3>
+  {office.hours.map(h=><div>{h.label} de {h.opens} a {h.closes}</div>)}
+  <div>Domingo cerrado. En festivos, confirma el horario antes de venir.</div>
+</section>}
 {measure && <button id="privacy">Preferencias de cookies</button>}
 </div></footer>
 {measure && <aside id="cookies" hidden data-ga={analytics} data-ads={conversion} aria-label="Preferencias de cookies">
@@ -76,7 +95,21 @@ const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).re
      window.dataLayer ||= []
      window.gtag=tag
      tag('js',new Date())
-     if(ga) tag('config',ga)
+     if(ga){
+       tag('config',ga)
+       // Solo se envía el nombre del asistente, nunca la URL de referencia.
+       const assistants={
+         'chatgpt.com':'ChatGPT','chat.openai.com':'ChatGPT',
+         'gemini.google.com':'Gemini','copilot.microsoft.com':'Copilot',
+         'perplexity.ai':'Perplexity','www.perplexity.ai':'Perplexity','claude.ai':'Claude'
+       }
+       if(document.referrer){
+         try{
+           const source=assistants[new URL(document.referrer).hostname]
+           if(source) tag('event','ai_referral',{send_to:ga,assistant_name:source})
+         }catch{}
+       }
+     }
      if(ads) tag('config',ads.split('/')[0],{allow_ad_personalization_signals:false})
      const script=document.createElement('script')
      script.async=true
@@ -130,4 +163,8 @@ document.addEventListener('click',e=>{
  document.dispatchEvent(new CustomEvent('whatsapp',{detail}))
 })
 </script>
+<style>
+.hours{margin-top:32px;line-height:1.65;font-size:15px}
+.hours h3{margin-bottom:10px;letter-spacing:normal;font-size:17px}
+</style>
 </body></html>

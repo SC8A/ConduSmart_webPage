@@ -1,0 +1,48 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import {guides} from '../../data/guides'
+import {settings} from '../../lib/sanity'
+
+export function getStaticPaths(){
+  return guides.map(({slug})=>({params:{slug}}))
+}
+const guide=guides.find(g=>g.slug===Astro.params.slug)
+if(!guide) return new Response('Guía no encontrada',{status:404})
+const {contact,chat,courses}=await settings()
+const course=courses.find(c=>c.code===guide.course)
+---
+<Layout {contact} {chat} guide={guide.name} title={guide.name+' en Apartadó | ConduSmart'} description={guide.description}>
+  <article class="wrap block">
+    <a href="/#tramites">← Trámites de licencia</a>
+    <h1>{guide.name} en Apartadó</h1>
+    <p>{guide.description}</p>
+    <div class="split block">
+      <h2>{guide.question}</h2>
+      <div>
+        <p>{guide.answer}</p>
+        {course && <a class="combo" href={'/cursos/'+course.slug+'/'}>Ver curso {course.code} →</a>}
+      </div>
+    </div>
+    <div class="split block" id={guide.slug}>
+      <h2>Antes de pedir tu cita</h2>
+      <div>
+        <ol>{guide.steps.map(step=><li>{step}</li>)}</ol>
+        <p>ConduSmart ofrece orientación. Confirma requisitos y tarifas con el organismo de tránsito de Apartadó. Puedes consultar tus datos en el <a href="https://www.runt.gov.co/">portal oficial del RUNT</a>.</p>
+        <a class="btn" href={chat('el trámite de '+guide.name.toLowerCase())}>Consultar por WhatsApp</a>
+      </div>
+    </div>
+    <h2>Otras guías</h2>
+    {guides.filter(g=>g!==guide).map(g=><a class="related" href={'/tramites/'+g.slug+'/'}>{g.name} →</a>)}
+  </article>
+</Layout>
+<style>
+  h1{max-width:22ch;font-size:clamp(32px,5vw,72px);overflow-wrap:anywhere}
+  h2{font-size:clamp(26px,3vw,44px)}
+  p,li{line-height:1.65;max-width:66ch}
+  ol{list-style:decimal;padding-left:1.3rem}
+  li{padding:0 0 1rem .4rem}
+  li::marker{color:#895500;font-weight:bold}
+  p a{text-decoration:underline}
+  .related{display:block;margin-top:20px}
+  .block+h2{margin-top:48px}
+</style>

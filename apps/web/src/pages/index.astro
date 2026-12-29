@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Photo from '../components/Photo.astro'
+import {guides} from '../data/guides'
 import {price} from '../data/content'
 import {settings} from '../lib/sanity'
 const data=await settings()
@@ -12,7 +13,7 @@ const {promo,courses,services,chat,contact}=data
 <div class="wrap"><div class="copy">
 <div class="label"><svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true"><path fill="#d99017" fill-rule="evenodd" d="M10 23S1 13 1 9a9 9 0 1 1 18 0c0 4-9 14-9 14M10 5a4 4 0 1 0 0 8 4 4 0 1 0 0-8"/></svg>Apartadó, Antioquia</div>
 <h1>Aprende a<br/>conducir con<br/><span>confianza.<svg viewBox="0 0 350 25" aria-hidden="true"><path fill="#efa919" d="M1 21Q95 -9 343 8L349 14Q135 5 3 25Z M95 24Q140 11 245 9Z"/></svg></span></h1>
-<p>Escuela de conducción en Apartadó. Elige tu curso de moto, carro particular o servicio público.</p>
+<p>Escuela de conducción en Apartadó, Urabá antioqueño. Elige tu curso de moto, carro particular o servicio público.</p>
 <a class="btn" href="#cursos">Ver cursos <b>→</b></a>
 </div></div>
 </section>
@@ -39,13 +40,22 @@ const {promo,courses,services,chat,contact}=data
 <a class="combo" href={chat('el combo de moto y carro')}>¿Moto y carro? Consulta el combo A2 + B1</a>
 </div>
 </section>
-<section class="wrap block split" id="tramites"><h2>Trámites de<br/> licencia</h2><div>{services.map(([name,text])=><details><summary>{name}</summary><p>{text}</p><a href={chat(name)}>Consultar por WhatsApp</a></details>)}</div></section>
+<section class="wrap block split" id="tramites"><h2>Trámites de<br/> licencia</h2><div>{services.map(([name,text])=><details><summary>{name}</summary><p>{text}</p><a href={chat(name)}>Consultar por WhatsApp</a></details>)}
+<h3 class="guide-title">Guías para trámites en Apartadó</h3>
+{guides.map(g=><a class="guide-link" href={'/tramites/'+g.slug+'/'}>{g.name} →</a>)}
+</div></section>
+<style>
+.guide-title{margin:32px 0 16px;font-size:22px}
+.guide-link{display:block;padding:10px 0;color:#795000;text-decoration:underline;text-underline-offset:4px}
+</style>
 <section class="ride" id="moto">
 <Photo name="moto" photo={data.moto} alt="Motociclista con casco en una vía tropical"/>
 <div class="wrap"><div class="label">Curso de moto · A2</div><h2>Tu camino<br/>en dos<br/>ruedas.</h2>
 <a class="btn" href={chat('el curso de moto A2')}>Consultar curso</a></div></section>
 <section class="wrap block split" id="preguntas"><h2>Preguntas frecuentes</h2><div>
-<details><summary>¿Cuánto cuesta el curso?</summary><p>El valor depende de la categoría. Selecciona tu curso para ver el precio publicado o consultar la tarifa vigente y qué incluye.</p><a href="#cursos">Elegir curso ↑</a></details>
+<details><summary>¿Qué curso de conducción elijo en Apartadó?</summary>
+<p>En ConduSmart puedes estudiar A2 para moto, B1 para carro particular o C1 para servicio público. Si quieres aprender a conducir moto y carro, pregunta por el combo A2 + B1.</p></details>
+<details><summary>¿Cuánto cuesta el curso?</summary><p>{courses.map(c=>c.code+' · '+(price(data.prices?.[c.code]) ? price(data.prices?.[c.code])+' COP' : 'consultar tarifa')).join(' / ')}. Confirma qué incluye cada valor antes de matricularte.</p><a href="#cursos">Elegir curso ↑</a></details>
 <details><summary>¿Cómo consulto los horarios?</summary><p>Indícanos qué categoría te interesa y en qué días puedes asistir para revisar las opciones disponibles.</p><a href={chat('los horarios disponibles')}>Preguntar por horarios</a></details>
 <details><summary>¿Dónde queda la escuela?</summary><p>{contact.address}</p><a href="#contacto">Cómo llegar ↓</a></details>
 </div></section>

@@ -10,6 +10,7 @@
     "apps/*"
   ],
   "scripts": {
+    "indexnow": "bun scripts/indexnow.ts",
     "dev": "bun run --cwd apps/web dev",
     "build": "bun run --cwd apps/web build",
     "studio": "bun run --cwd apps/studio dev",

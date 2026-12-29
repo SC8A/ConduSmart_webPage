@@ -41,6 +41,8 @@ export async function settings(){
   for(const key of Object.keys(info) as (keyof typeof info)[]){
     const value=data.contact?.[key]?.trim()
     if(!value) continue
+    // La dirección anterior de Sanity solo identificaba la calle.
+    if(key==='address' && value==='Carrera 103, Apartadó, Antioquia') continue
     if(key==='phone' && !/^573\d{9}$/.test(value)) continue
     if((key==='instagram'||key==='facebook') && !value.startsWith('https://')) continue
     info[key]=value

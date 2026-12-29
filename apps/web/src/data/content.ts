@@ -1,8 +1,16 @@
 export const contact = {
   phone: '573160252140', email:'cea_condusmart@hotmail.com',
-  address:'Carrera 103, Apartadó, Antioquia',
+  address:'Carrera 103 #98-09, barrio Ortiz, Apartadó, Antioquia',
   instagram:'https://www.instagram.com/cea_condusmart/',
   facebook:'https://www.facebook.com/profile.php?id=100092007995173'
+}
+export const office = {
+  map:'https://maps.app.goo.gl/MaSJodmpSMGNQcq57',
+  latitude:7.8833449, longitude:-76.6342158,
+  hours:[
+    {label:'Lunes a viernes',days:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'07:30',closes:'18:00'},
+    {label:'Sábado',days:['Saturday'],opens:'07:30',closes:'14:00'}
+  ]
 }
 export const chatFor = (phone:string) => (topic='los cursos de conducción') =>
   'https://wa.me/'+phone+'?text='+encodeURIComponent('Hola, ConduSmart. Quisiera información sobre '+topic+'.')
