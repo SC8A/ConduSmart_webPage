@@ -80,6 +80,8 @@ for (const [,route] of routes) {
     assert.equal(html.includes('123.456'),mock && category==='A2')
   }
 }
+assert.ok(!home.includes('↗'))
+assert.equal(home.match(/<svg[^>]*class="arrow-up-right\b/g)?.length,mock?5:3)
 assert.equal(home.includes('id="combos"'),mock)
 for(const price of ['2.125.000','2.040.000']) assert.equal(home.includes(price),mock)
 if(mock){

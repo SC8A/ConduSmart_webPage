@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import ArrowUpRight from '../components/ArrowUpRight.astro'
 import Photo from '../components/Photo.astro'
 import {guides} from '../data/guides'
 import {price,medicalNote} from '../data/content'
@@ -37,7 +38,7 @@ const {combos,promo,courses,services,chat,contact}=data
 <div class="grid">{courses.map(c=><a class="course" href={'/cursos/'+c.slug+'/'}>
 <strong>{c.code}</strong><h3>{c.name}</h3><p>{c.description}</p>
 {c.code==='C1' && data.prices?.C1 && <small>{medicalNote}</small>}
-<span>{price(data.prices?.[c.code])||'Ver curso'} <b>↗</b></span></a>)}</div>
+<span>{price(data.prices?.[c.code])||'Ver curso'} <ArrowUpRight/></span></a>)}</div>
 {combos.length ? <section id="combos">
   <h3>Nuestros combos</h3>
   <div class="packs">{combos.map(pack=>
@@ -45,7 +46,7 @@ const {combos,promo,courses,services,chat,contact}=data
       <strong>{pack.code.replaceAll('+',' + ')}</strong>
       <span>{price(pack.amount)} COP</span>
       <small>{pack.code==='A2+B1' ? 'Todo incluido.' : 'No incluye los exámenes reglamentarios de audición, visión, psicología y medicina general. Debes realizarlos cuando estés finalizando la práctica.'}</small>
-      <b>Consultar por WhatsApp ↗</b>
+      <b>Consultar por WhatsApp <ArrowUpRight/></b>
     </a>)}</div>
 </section> : <a class="combo" href={chat('el combo de moto y carro')}>¿Moto y carro? Consulta el combo A2 + B1</a>}
 </div>
