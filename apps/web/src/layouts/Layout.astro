@@ -36,6 +36,15 @@ const business={'@context':'https://schema.org','@type':'LocalBusiness',name:'Co
 <a href={'tel:+'+contact.phone}>{contact.phone.slice(2).replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3")}</a><a href={'mailto:'+contact.email}>{contact.email}</a>
 <a href={contact.instagram}>Instagram</a><a href={contact.facebook}>Facebook</a></div></div></footer>
 <script is:inline>
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+ const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries) if(entry.isIntersecting){
+     entry.target.classList.add('entered')
+     observer.unobserve(entry.target)
+   }
+ })
+ document.querySelectorAll('.course,.ride .wrap,.split h2,.split details,#matricula').forEach(el=>observer.observe(el))
+}
 const menu=document.getElementById('menu'), nav=document.getElementById('nav')
 function toggle(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);menu.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');menu.textContent=open?'×':'☰'}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))

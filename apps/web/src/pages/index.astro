@@ -16,19 +16,27 @@ const {promo,courses,services,chat,contact}=data
 <a class="btn" href="#cursos">Ver cursos <b>→</b></a>
 </div></div>
 </section>
-<section class="wrap block" id="cursos">
+<section class="asphalt" id="cursos">
+<div class="wrap block">
+<svg class="road" viewBox="0 0 480 130" fill="none" aria-hidden="true">
+  <path id="bend" d="M-10 112H132C240 112 218 18 326 18H490"/>
+  <use href="#bend" stroke="#718095" stroke-width="36"/>
+  <use href="#bend" stroke="#223247" stroke-width="32"/>
+  <use href="#bend" stroke="#f5b82e" stroke-width="3" stroke-dasharray="20 12"/>
+</svg>
 <div class="label">Cursos de conducción</div>
 <h2>¿Qué quieres conducir?</h2>
 <div class="grid">{courses.map(c=><a class="course" href={'/cursos/'+c.slug+'/'}>
 <strong>{c.code}</strong><h3>{c.name}</h3><p>{c.description}</p>
 <span>{price(data.prices?.[c.code])||'Ver curso'} <b>↗</b></span></a>)}</div>
 <a class="combo" href={chat('el combo de moto y carro')}>¿Moto y carro? Consulta el combo A2 + B1</a>
+</div>
 </section>
+<section class="wrap block split" id="tramites"><h2>Trámites de<br/> licencia</h2><div>{services.map(([name,text])=><details><summary>{name}</summary><p>{text}</p><a href={chat(name)}>Consultar por WhatsApp</a></details>)}</div></section>
 <section class="ride" id="moto">
 <Photo name="moto" photo={data.moto} alt="Motociclista con casco en una vía tropical"/>
 <div class="wrap"><div class="label">Curso de moto · A2</div><h2>Tu camino<br/>en dos<br/>ruedas.</h2>
 <a class="btn" href={chat('el curso de moto A2')}>Consultar curso</a></div></section>
-<section class="wrap block split" id="tramites"><h2>Trámites de<br/> licencia</h2><div>{services.map(([name,text])=><details><summary>{name}</summary><p>{text}</p><a href={chat(name)}>Consultar por WhatsApp</a></details>)}</div></section>
 <section class="wrap block split" id="preguntas"><h2>Preguntas frecuentes</h2><div>
 <details><summary>¿Cuánto cuesta el curso?</summary><p>El valor depende de la categoría. Selecciona tu curso para ver el precio publicado o consultar la tarifa vigente y qué incluye.</p><a href="#cursos">Elegir curso ↑</a></details>
 <details><summary>¿Cómo consulto los horarios?</summary><p>Indícanos qué categoría te interesa y en qué días puedes asistir para revisar las opciones disponibles.</p><a href={chat('los horarios disponibles')}>Preguntar por horarios</a></details>
