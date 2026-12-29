@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro'
 import Photo from '../components/Photo.astro'
 import {guides} from '../data/guides'
-import {price} from '../data/content'
+import {price,medicalNote} from '../data/content'
 import {settings} from '../lib/sanity'
 const data=await settings()
-const {promo,courses,services,chat,contact}=data
+const {combos,promo,courses,services,chat,contact}=data
 ---
 <Layout image={data.driver?.url} {contact} {chat} title="Escuela de conducción en Apartadó | ConduSmart" description="Conoce los cursos de conducción A2, B1 y C1 en Apartadó. Consulta precios, horarios y trámites de licencia con ConduSmart.">
 <section class="hero" id="inicio">
@@ -36,8 +36,18 @@ const {promo,courses,services,chat,contact}=data
 </a>}
 <div class="grid">{courses.map(c=><a class="course" href={'/cursos/'+c.slug+'/'}>
 <strong>{c.code}</strong><h3>{c.name}</h3><p>{c.description}</p>
+{c.code==='C1' && data.prices?.C1 && <small>{medicalNote}</small>}
 <span>{price(data.prices?.[c.code])||'Ver curso'} <b>↗</b></span></a>)}</div>
-<a class="combo" href={chat('el combo de moto y carro')}>¿Moto y carro? Consulta el combo A2 + B1</a>
+{combos.length ? <section id="combos">
+  <h3>Nuestros combos</h3>
+  <div class="packs">{combos.map(pack=>
+    <a data-course={pack.code} href={chat('el combo '+pack.code)}>
+      <strong>{pack.code.replaceAll('+',' + ')}</strong>
+      <span>{price(pack.amount)} COP</span>
+      <small>{pack.code==='A2+B1' ? 'Todo incluido.' : 'No incluye los exámenes reglamentarios de audición, visión, psicología y medicina general. Debes realizarlos cuando estés finalizando la práctica.'}</small>
+      <b>Consultar por WhatsApp ↗</b>
+    </a>)}</div>
+</section> : <a class="combo" href={chat('el combo de moto y carro')}>¿Moto y carro? Consulta el combo A2 + B1</a>}
 </div>
 </section>
 <section class="wrap block split" id="tramites"><h2>Trámites de<br/> licencia</h2><div>{services.map(([name,text])=><details><summary>{name}</summary><p>{text}</p><a href={chat(name)}>Consultar por WhatsApp</a></details>)}
@@ -45,6 +55,15 @@ const {promo,courses,services,chat,contact}=data
 {guides.map(g=><a class="guide-link" href={'/tramites/'+g.slug+'/'}>{g.name} →</a>)}
 </div></section>
 <style>
+#combos{margin-top:40px}
+#combos h3{font-size:28px;margin-bottom:16px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.packs a{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid #53647b;border-radius:18px}
+.packs a:hover{color:white;border-color:var(--gold)}
+.packs strong{font-size:22px}
+.packs span,.packs b{color:var(--gold)}
+.packs b{margin-top:auto;font-size:15px}
+.packs small,.course small{display:block;font-weight:400;color:#e3e9f2;line-height:1.5;margin-bottom:12px}
 .guide-title{margin:32px 0 16px;font-size:22px}
 .guide-link{display:block;padding:10px 0;color:#795000;text-decoration:underline;text-underline-offset:4px}
 </style>
@@ -55,7 +74,7 @@ const {promo,courses,services,chat,contact}=data
 <section class="wrap block split" id="preguntas"><h2>Preguntas frecuentes</h2><div>
 <details><summary>¿Qué curso de conducción elijo en Apartadó?</summary>
 <p>En ConduSmart puedes estudiar A2 para moto, B1 para carro particular o C1 para servicio público. Si quieres aprender a conducir moto y carro, pregunta por el combo A2 + B1.</p></details>
-<details><summary>¿Cuánto cuesta el curso?</summary><p>{courses.map(c=>c.code+' · '+(price(data.prices?.[c.code]) ? price(data.prices?.[c.code])+' COP' : 'consultar tarifa')).join(' / ')}. Confirma qué incluye cada valor antes de matricularte.</p><a href="#cursos">Elegir curso ↑</a></details>
+<details><summary>¿Cuánto cuesta el curso?</summary><p>{courses.map(c=>c.code+' · '+(price(data.prices?.[c.code]) ? price(data.prices?.[c.code])+' COP' : 'consultar tarifa')).join(' / ')}. {data.prices?.C1 && 'C1 no incluye el examen médico.'} Confirma qué incluye cada valor antes de matricularte.</p><a href="#cursos">Elegir curso ↑</a></details>
 <details><summary>¿Cómo consulto los horarios?</summary><p>Indícanos qué categoría te interesa y en qué días puedes asistir para revisar las opciones disponibles.</p><a href={chat('los horarios disponibles')}>Preguntar por horarios</a></details>
 <details><summary>¿Dónde queda la escuela?</summary><p>{contact.address}</p><a href="#contacto">Cómo llegar ↓</a></details>
 </div></section>

@@ -13,6 +13,7 @@ globalThis.fetch = async (input, options) => {
   return Response.json({ result: {
     driver: image,
     prices: { A2:123456, B1:111111, C1:222222 },
+    combos:{a2b1:2125000,a2b1c1:2040000},
     catalog: [
       {_id:'course-B1', price:333333, name:'Carro de prueba',topics:['Práctica de prueba']},
       {_id:'course-C1', price:null}

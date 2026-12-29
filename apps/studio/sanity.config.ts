@@ -1,7 +1,7 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import project from '../../config/sanity.json'
-import {course, contactInfo, procedures} from './schemaTypes/modules'
+import {course, combos, contactInfo, procedures} from './schemaTypes/modules'
 import {homepage, promotions} from './schemaTypes/homepage'
 
 export default defineConfig({
@@ -22,6 +22,7 @@ export default defineConfig({
           )
         ),
         ...[
+          ['combos','Combos y tarifas','combos'],
           ['promotions','Promociones','promotions'],
           ['paginaDeInicio','Imágenes de inicio','homepage'],
           ['contactInfo','Contacto y redes','contactInfo'],
@@ -32,7 +33,7 @@ export default defineConfig({
       ])
     })
   ],
-  schema: {types: [homepage,course,promotions,contactInfo,procedures]},
+  schema: {types: [homepage,course,combos,promotions,contactInfo,procedures]},
   document: {
     newDocumentOptions: () => [],
     actions: actions => actions.filter(item => !['duplicate', 'delete'].includes(item.action || ''))

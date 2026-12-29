@@ -25,6 +25,7 @@ export const services = [
   ['Duplicado','Si perdiste tu licencia o te la robaron, te orientamos para solicitar un duplicado.'],
   ['Cambio de documento','¿Pasaste de tarjeta de identidad a cédula? Pregúntanos cómo actualizar tus datos.']
 ]
+export const medicalNote='No incluye el examen médico. Debes realizarlo cuando estés finalizando la práctica.'
 export function price(value?:number) {
   return value && value>0 ? new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(value) : ''
 }

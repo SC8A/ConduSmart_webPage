@@ -8,6 +8,8 @@ const mock = process.argv.includes('--mock')
 const read = path => readFileSync(path,'utf8')
 const home = read(join(dir,'index.html'))
 const routes = [...read(join(dir==='vista-local'?'dist':dir,'sitemap.xml')).matchAll(/<loc>https:\/\/condusmart.com\/(.*?)<\/loc>/g)]
+const sitemapDir=dir==='vista-local'?'dist':dir
+assert.equal(read(join(sitemapDir,'sitemap.website.xml')),read(join(sitemapDir,'sitemap.xml')))
 assert.equal(routes.length,8)
 assert.equal(new Set(routes.map(r=>r[1])).size,8)
 const directory=read(join(dir==='vista-local'?'dist':dir,'llms.txt'))
@@ -77,6 +79,15 @@ for (const [,route] of routes) {
     if(mock && category==='B1') assert.ok(html.includes('Práctica de prueba'))
     assert.equal(html.includes('123.456'),mock && category==='A2')
   }
+}
+assert.equal(home.includes('id="combos"'),mock)
+for(const price of ['2.125.000','2.040.000']) assert.equal(home.includes(price),mock)
+if(mock){
+  assert.ok(home.includes('data-course="A2+B1+C1"'))
+  assert.ok(home.includes(encodeURIComponent('el combo A2+B1+C1')))
+  assert.ok(home.includes('Todo incluido.'))
+  assert.ok(home.includes('audición, visión, psicología y medicina general'))
+  assert.ok(!home.includes('No incluye el examen médico.'))
 }
 assert.equal(home.includes('id="oferta"'),mock)
 assert.equal(home.includes('id="promocion"'),mock)

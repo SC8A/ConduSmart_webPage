@@ -4,6 +4,9 @@ import {contact as schoolContact,office} from '../data/content'
 
 const {title,description,category,image,contact,chat,fee,guide}=Astro.props
 const preview = import.meta.env.PUBLIC_PREVIEW === '1'
+if(!Astro.isPrerendered && Astro.url.hostname.endsWith('.workers.dev')){
+  Astro.response.headers.set('X-Robots-Tag','noindex, nofollow')
+}
 if (preview && !Astro.isPrerendered) Astro.response.headers.set('X-Robots-Tag','noindex, nofollow')
 const path=Astro.url.pathname.replace(/\/*$/, '/')
 const url=new URL(path,Astro.site)
@@ -157,7 +160,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(a?.hostname!=='wa.me') return
  const section=a.closest('[id]')?.id||'contenido'
- const course=document.body.dataset.course || ({moto:'A2',cursos:'A2+B1'})[section] || 'general'
+ const course=a.dataset?.course || document.body.dataset.course || ({moto:'A2',cursos:'A2+B1'})[section] || 'general'
  const detail={section,course,page:location.pathname}
  if(!window.gtag) (window.dataLayer ||= []).push({event:'click_whatsapp',...detail})
  document.dispatchEvent(new CustomEvent('whatsapp',{detail}))

@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro'
 import Photo from '../../components/Photo.astro'
-import {courses,price} from '../../data/content'
+import {courses,price,medicalNote} from '../../data/content'
 import {settings} from '../../lib/sanity'
 export function getStaticPaths(){return courses.map(c=>({params:{slug:c.slug}}))}
 const data=await settings()
@@ -27,6 +27,7 @@ const topics:Record<string,string[]> = {
 <h1>Curso de {course.name.toLowerCase()} {course.code}</h1>
 <p>{course.description}</p>
 {amount && <p class="tarifa">{amount} COP</p>}
+{amount && course.code==='C1' && <p class="examen">{medicalNote}</p>}
 <a class="btn" href={chat(topic)}>{amount?'Consultar horarios':'Consultar precio'} por WhatsApp</a>
 </div></div>
 </section>
@@ -47,6 +48,7 @@ const topics:Record<string,string[]> = {
 <style>
 .back{display:inline-block;margin-bottom:38px;font-size:14px}
 .landing h1{font-size:clamp(42px,5vw,76px);margin:18px 0}
+.landing .examen{font-size:15px;margin:0 0 18px}
 .tarifa{font-size:24px;font-weight:700;color:inherit}
 .motor{background:var(--ink);color:white}
 .motor p{color:white}

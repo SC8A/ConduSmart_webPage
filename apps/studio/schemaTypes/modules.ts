@@ -13,6 +13,16 @@ export const course = defineType({
   ]
 })
 
+export const combos = defineType({
+  name:'combos',title:'Combos y tarifas',type:'document',
+  fields:[
+    defineField({name:'a2b1',title:'A2 + B1 · Precio en COP',type:'number',validation:r=>r.integer().min(1)}),
+    defineField({name:'a2b1c1',title:'A2 + B1 + C1 · Precio en COP',type:'number',
+      description:'No incluye los exámenes reglamentarios. Deja el precio vacío para ocultar el combo.',
+      validation:r=>r.integer().min(1)})
+  ]
+})
+
 export const contactInfo = defineType({
   name:'contactInfo',title:'Contacto',type:'document',
   preview:{select:{id:'_id'},prepare:({id})=>({title:'Contacto' + (id?.includes('course-') ? ' '+id.split('-').pop() : '')})},fields:[

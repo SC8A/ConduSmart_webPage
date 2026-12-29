@@ -35,6 +35,7 @@ El Studio ya está configurado para el proyecto uw99vill y el dataset production
 Abre Studio y publica únicamente el módulo que quieras actualizar.
 
 - **Cursos y tarifas** permite editar A2, B1 y C1 por separado. Antes de publicar cada curso se usa su tarifa anterior de la portada. Al publicarlo sin precio se oculta el importe. Los enlaces de cada categoría se conservan.
+- **Combos y tarifas** permite publicar A2 + B1 y A2 + B1 + C1. Escribe los importes en COP sin separadores. Deja en blanco el valor para retirar ese combo. C1 y el combo con C1 muestran la exclusión del examen médico.
 - **Imágenes de inicio** mantiene el documento homepage. Las fotos vacías usan los archivos locales.
 - **Promociones** sustituye el aviso anterior al publicar. Se elige el primer aviso activo y vigente al solicitar la página. La campaña aparece junto a los cursos durante su vigencia. Sin título se usa la descripción de la imagen. El aviso flotante adicional aparece una vez cada 24 horas por navegador con almacenamiento disponible. En compilaciones estáticas hay que regenerar la web al iniciar la campaña.
 - **Contacto y redes** permite modificar el celular con prefijo 57, el correo, la ubicación y las redes. Los campos vacíos mantienen los datos locales. El horario, las coordenadas y el enlace de Maps en apps/web/src/data/content.ts corresponden a la sede de barrio Ortiz. Cambiar la dirección en Studio oculta esos datos hasta actualizar la sede local.
