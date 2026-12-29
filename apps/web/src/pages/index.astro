@@ -6,7 +6,7 @@ import {settings} from '../lib/sanity'
 const data=await settings()
 const {promo,courses,services,chat,contact}=data
 ---
-<Layout {contact} {chat} title="Escuela de conducción en Apartadó | ConduSmart" description="Conoce los cursos de conducción A2, B1 y C1 en Apartadó. Consulta precios, horarios y trámites de licencia con ConduSmart.">
+<Layout image={data.driver?.url} {contact} {chat} title="Escuela de conducción en Apartadó | ConduSmart" description="Conoce los cursos de conducción A2, B1 y C1 en Apartadó. Consulta precios, horarios y trámites de licencia con ConduSmart.">
 <section class="hero" id="inicio">
 <Photo name="driver" photo={data.driver} alt="Conductora al volante con el cinturón puesto"/>
 <div class="wrap"><div class="copy">

@@ -18,7 +18,7 @@ const topics:Record<string,string[]> = {
   C1:['Conducción con pasajeros','Paradas y maniobras en la ciudad','Anticipación de riesgos en la vía']
 }
 ---
-<Layout {contact} {chat} category={course.code} title={'Curso de conducción '+course.code+' en Apartadó | ConduSmart'} description={course.description}>
+<Layout image={data[picture]?.url} {contact} {chat} category={course.code} title={'Curso de conducción '+course.code+' en Apartadó | ConduSmart'} description={course.description}>
 <section class:list={['hero','landing',{motor:moto}]} id={course.code}>
 <Photo name={picture} photo={data[picture]} priority alt={moto?'Motociclista con casco en carretera':'Conductora al volante'}/>
 <div class="wrap"><div class="copy">

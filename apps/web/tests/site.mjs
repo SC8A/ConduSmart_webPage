@@ -23,6 +23,13 @@ for (const [,route] of routes) {
     if (id) assert.ok(read(dest).includes('id="'+id+'"'),url)
   }
   assert.ok(html.includes('wa.me/'+(mock?'573001234567':'573160252140')+'?'))
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  assert.ok(graph[0]['@type'].includes('LocalBusiness'))
+  assert.equal(graph.length,route?3:1)
+  if(route){
+    assert.equal(graph[1].provider['@id'],graph[0]['@id'])
+    assert.equal(graph[2].itemListElement[1].item,graph[1].url)
+  }
   if(mock){
     assert.ok(html.includes('test@example.org') && html.includes('Dirección de prueba'))
     assert.ok(!html.includes('111.111') && !html.includes('222.222'))

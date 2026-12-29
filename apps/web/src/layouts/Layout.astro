@@ -1,11 +1,23 @@
 ---
 import '../styles/style.css'
 
-const {title,description,category,contact,chat}=Astro.props
+const {title,description,category,image,contact,chat}=Astro.props
 const preview = import.meta.env.PUBLIC_PREVIEW === '1'
 if (preview && !Astro.isPrerendered) Astro.response.headers.set('X-Robots-Tag','noindex, nofollow')
 const url=new URL(Astro.url.pathname,Astro.site)
-const business={'@context':'https://schema.org','@type':'LocalBusiness',name:'ConduSmart',url:Astro.site,telephone:'+'+contact.phone,email:contact.email,sameAs:[contact.instagram,contact.facebook],address:{'@type':'PostalAddress',streetAddress:contact.address,addressLocality:'Apartadó',addressRegion:'Antioquia',addressCountry:'CO'}}
+const verification=!preview && import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION
+const cover=image || new URL(category==='A2'?'/moto1536.webp':'/driver1536.webp',Astro.site)
+const school=new URL('/#escuela',Astro.site)
+const business={'@id':school,'@type':['LocalBusiness','EducationalOrganization'],image:cover,logo:new URL('/logo320.webp',Astro.site),name:'ConduSmart',url:Astro.site,telephone:'+'+contact.phone,email:contact.email,sameAs:[contact.instagram,contact.facebook],address:{'@type':'PostalAddress',streetAddress:contact.address,addressLocality:'Apartadó',addressRegion:'Antioquia',addressCountry:'CO'}}
+const graph:object[]=[business]
+if(category){
+  graph.push({'@type':'Course',name:title.split(' | ')[0],courseCode:category,description,url,image:cover,provider:{'@id':school}})
+  graph.push({'@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'Inicio',item:Astro.site},
+    {'@type':'ListItem',position:2,name:'Curso '+category,item:url}
+  ]})
+}
+const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -13,12 +25,15 @@ const business={'@context':'https://schema.org','@type':'LocalBusiness',name:'Co
 {preview && <meta name="robots" content="noindex, nofollow"/>}
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={url}/>
-<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content={new URL(Astro.url.pathname.includes('moto')?'/moto1536.webp':'/driver1536.webp',Astro.site)}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={url}/><meta property="og:image" content={cover}/>
+<meta property="og:type" content="website"/><meta property="og:locale" content="es_CO"/>
+<meta property="og:site_name" content="ConduSmart"/><meta name="twitter:card" content="summary_large_image"/>
+{verification && <meta name="google-site-verification" content={verification}/>}
 <link rel="icon" href="/logo320.webp"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
-<script type="application/ld+json" set:html={JSON.stringify(business)}></script>
+<script type="application/ld+json" set:html={schema}></script>
 </head>
 <body>
 <a class="skip" href="#principal">Saltar al contenido</a>
