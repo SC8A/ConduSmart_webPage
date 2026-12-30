@@ -30,6 +30,7 @@ export const homepage = defineType({
       name: "prices",
       type: "object",
       title: "Tarifas anteriores",
+      hidden: true,
       readOnly: true,
       description:
         "Para actualizar los precios, abre Cursos y tarifas. Cada curso publicado sustituye su tarifa anterior.",
