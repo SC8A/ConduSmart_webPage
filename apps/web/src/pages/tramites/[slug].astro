@@ -7,7 +7,7 @@ export function getStaticPaths(){
   return guides.map(({slug})=>({params:{slug}}))
 }
 const guide=guides.find(g=>g.slug===Astro.params.slug)
-if(!guide) return new Response('Guía no encontrada',{status:404})
+if(!guide) return new Response(null,{status:404})
 const {contact,chat,courses}=await settings()
 const course=courses.find(c=>c.code===guide.course)
 ---

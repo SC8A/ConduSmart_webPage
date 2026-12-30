@@ -18,6 +18,13 @@ assert.equal(
   read(join(sitemapDir, "sitemap.xml")),
 );
 assert.equal(routes.length, 8);
+const missing = read(join(sitemapDir, "404.html"));
+assert.match(missing, /<title>Página no encontrada \| ConduSmart<\/title>/);
+assert.match(missing, /name="robots" content="noindex"/);
+for (const href of ["/", "/#cursos", "/#contacto"]) {
+  assert.ok(missing.includes('href="' + href + '"'));
+}
+assert.ok(!routes.some(([, route]) => route.startsWith("404")));
 assert.equal(new Set(routes.map((r) => r[1])).size, 8);
 const directory = read(join(dir === "vista-local" ? "dist" : dir, "llms.txt"));
 for (const [, route] of routes) {

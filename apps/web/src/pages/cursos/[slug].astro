@@ -4,10 +4,11 @@ import Photo from '../../components/Photo.astro'
 import {courses,price,medicalNote} from '../../data/content'
 import {settings} from '../../lib/sanity'
 export function getStaticPaths(){return courses.map(c=>({params:{slug:c.slug}}))}
+if(!courses.some(c=>c.slug===Astro.params.slug)) return new Response(null,{status:404})
 const data=await settings()
 const {chat,contact}=data
 const course=data.courses.find(c=>c.slug===Astro.params.slug)
-if(!course) return new Response('Página no encontrada',{status:404})
+if(!course) return new Response(null,{status:404})
 const amount=price(data.prices?.[course.code])
 const moto=course.code==='A2'
 const picture=moto?'moto':'driver'

@@ -1,0 +1,70 @@
+---
+import '../styles/style.css'
+Astro.response.status = 404
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="robots" content="noindex"/>
+    <title>Página no encontrada | ConduSmart</title>
+    <link rel="icon" href="/logo320.webp"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet"/>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="/" class="brand" aria-label="ConduSmart, inicio">
+          <img class="logo" src="/logo320.webp" width="320" height="321" alt="ConduSmart"/>
+        </a>
+        <a href="/#contacto">Contacto</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div>
+        <div class="label">Error 404</div>
+        <h1>Esta ruta<br/>no existe.</h1>
+        <p>Revisa la dirección o vuelve al inicio para encontrar el curso o trámite que buscas.</p>
+        <div class="actions">
+          <a class="btn" href="/">Volver al inicio</a>
+          <a href="/#cursos">Ver cursos <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <svg viewBox="0 0 480 420" aria-hidden="true">
+        <ellipse cx="240" cy="384" rx="154" ry="12" fill="#101c2b" opacity=".08"/>
+        <path d="M240 160V382" stroke="#94a3b8" stroke-width="22"/>
+        <path d="M245 160V382" stroke="#64748b" stroke-width="7"/>
+        <g transform="rotate(-7 240 171)">
+          <rect x="125" y="56" width="230" height="230" rx="19" transform="rotate(45 240 171)" fill="var(--gold)"/>
+          <rect x="135" y="66" width="210" height="210" rx="13" transform="rotate(45 240 171)" fill="none" stroke="currentColor" stroke-width="6"/>
+          <text x="240" y="197" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="82" letter-spacing="-4">404</text>
+        </g>
+        <path d="M92 386l16-102m33 102-16-102m214 102 16-102m33 102-16-102" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>
+        <defs>
+          <pattern id="stripes" width="64" height="54" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+            <rect width="32" height="54" fill="var(--gold)"/>
+          </pattern>
+        </defs>
+        <rect x="64" y="279" width="352" height="54" rx="6" fill="currentColor"/>
+        <rect x="69" y="284" width="342" height="44" fill="url(#stripes)"/>
+      </svg>
+    </main>
+  </body>
+</html>
+<style>
+  body { background:var(--paper) }
+  main { min-height:calc(100svh - 92px); display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px; padding:40px 0 }
+  .label::before { content:""; width:32px; height:4px; background:var(--gold) }
+  h1 { margin:20px 0 }
+  svg { width:min(100%,520px); justify-self:center }
+  .actions { display:flex; align-items:center; gap:24px; flex-wrap:wrap }
+  a:focus-visible { outline:3px solid #135e9b; outline-offset:5px }
+  @media(max-width:760px) {
+    main { grid-template-columns:1fr; align-content:center; padding:24px 0 48px; text-align:center }
+    svg { grid-row:1; width:min(60vw,240px) }
+    .label,.actions { justify-content:center }
+    p { margin-inline:auto }
+    .btn { padding-inline:16px }
+  }
+</style>
